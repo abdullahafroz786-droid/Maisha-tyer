@@ -1,0 +1,214 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Tyre, battery, engine oil/mobil or other automotive product in inventory.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner tenant UID" },
+        "name": { "type": "string", "description": "Product name in Bengali or English" },
+        "sku": { "type": "string", "description": "Unique stock keeping unit code" },
+        "barcode": { "type": "string", "description": "Barcode identifier" },
+        "category": { "type": "string", "enum": ["TIRE", "BATTERY", "ENGINE_OIL", "OTHER"] },
+        "brand": { "type": "string", "description": "Product brand (e.g. DUNLOP, YOKOHAMA, BRIDGESTONE, LUCAS, VOLVO, HAMKO)" },
+        "model": { "type": "string" },
+        "size": { "type": "string" },
+        "unit": { "type": "string" },
+        "dealerPrice": { "type": "number" },
+        "mrp": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "purchaseCost": { "type": "number" },
+        "openingStock": { "type": "integer" },
+        "currentStock": { "type": "integer" },
+        "minStock": { "type": "integer" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "sku", "category", "brand", "unit", "sellingPrice", "purchaseCost", "openingStock", "currentStock", "minStock", "createdAt", "updatedAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Customer or supplier account ledger record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "balanceDue": { "type": "number" },
+        "totalVolume": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "partyType", "name", "phone", "balanceDue", "totalVolume", "createdAt", "updatedAt"]
+    },
+    "BusinessTransaction": {
+      "title": "BusinessTransaction",
+      "description": "Atomic sale, purchase, sales return, or purchase return invoice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "txType": { "type": "string", "enum": ["SALE", "PURCHASE", "SALE_RETURN", "PURCHASE_RETURN"] },
+        "invoiceNo": { "type": "string" },
+        "challanNo": { "type": "string" },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD in Asia/Dhaka" },
+        "epochMillis": { "type": "integer" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "items": { "type": "array", "description": "Bounded list of up to 50 line item maps" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "cogsAmount": { "type": "number" },
+        "grossProfit": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BKASH", "NAGAD", "BANK", "CREDIT", "MIXED"] },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "DUE", "RETURNED"] },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "txType", "invoiceNo", "dateKey", "epochMillis", "partyName", "items", "subtotal", "discount", "totalAmount", "paidAmount", "dueAmount", "cogsAmount", "grossProfit", "paymentMethod", "status", "createdBy", "createdByName", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment history record for cash/credit collections and supplier payouts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "direction": { "type": "string", "enum": ["IN", "OUT"] },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BKASH", "NAGAD", "BANK"] },
+        "referenceNo": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "epochMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "partyId", "partyName", "partyType", "direction", "amount", "paymentMethod", "dateKey", "epochMillis", "createdBy", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expense record for cashbook and P&L calculations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["RENT", "SALARY", "ELECTRICITY", "TRANSPORT", "MAINTENANCE", "TEA_SNACKS", "OTHER"] },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BKASH", "NAGAD", "BANK"] },
+        "dateKey": { "type": "string" },
+        "epochMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "amount", "paymentMethod", "dateKey", "epochMillis", "createdBy", "createdAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee profile and role-based permission assignments.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeCode": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MANAGER", "CASHIER", "INVENTORY_CLERK", "ACCOUNTANT"] },
+        "permissions": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "employeeCode", "name", "phone", "role", "permissions", "active", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only audit log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "module": { "type": "string" },
+        "summary": { "type": "string" },
+        "actorName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "epochMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "module", "summary", "actorName", "dateKey", "epochMillis", "createdAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Business identity, costing method, and invoice sequence settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "businessNameEn": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "currency": { "type": "string" },
+        "timezone": { "type": "string" },
+        "adminLoginId": { "type": "string" },
+        "costingMethod": { "type": "string", "enum": ["FIFO", "WEIGHTED_AVG"] },
+        "invoicePrefix": { "type": "string" },
+        "purchasePrefix": { "type": "string" },
+        "challanPrefix": { "type": "string" },
+        "nextSaleSeq": { "type": "integer" },
+        "nextPurchaseSeq": { "type": "integer" },
+        "nextChallanSeq": { "type": "integer" },
+        "footerNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessName", "phone", "currency", "timezone", "adminLoginId", "costingMethod", "nextSaleSeq", "nextPurchaseSeq", "nextChallanSeq", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Tenant-isolated inventory products."
+    },
+    "/users/{userId}/parties/{partyId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Tenant-isolated customers and suppliers."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/BusinessTransaction" },
+      "description": "Tenant-isolated sales, purchases, and returns."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Tenant-isolated payment history."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Tenant-isolated operating expenses."
+    },
+    "/users/{userId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Tenant-isolated employee roles and permissions."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Tenant-isolated append-only audit logs."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Tenant-isolated business configuration and numbering sequences."
+    }
+  }
+}

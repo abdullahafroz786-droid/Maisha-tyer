@@ -1,0 +1,6 @@
+{
+  "name": "মাইশা টায়ার",
+  "description": "MAISHA TYRE & BATTERY — Bengali business management, inventory, sales, purchases, invoices, cashbook, profit & loss and accounting app for Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
